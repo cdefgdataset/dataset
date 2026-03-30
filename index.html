@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+  <head>
+    <title>Coming Soon</title>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="robots" content="index,follow">
+  <meta name="generator" content="GrapesJS Studio">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="./style.css">
+  </head>
+  <body class="gjs-t-body" id="i0bk"><header class="site-header"></header><main class="main-content"><div class="hero-background"><div class="cls-vgrjnz"></div></div><section class="teaser-image-section"></section><div class="header-container" id="iskr3"><div class="header-bar" id="ioevh"><a href="#" id="iw6tk" class="gjs-t-link brand-link"><span id="iliwj" class="brand-name">Coming Soon</span></a><nav class="header-nav"></nav></div></div></main><footer class="site-footer"></footer><script>
+      (function initCountdown(){
+        const target = new Date();
+        target.setDate(target.getDate() + 30);
+        const cdEls = {
+          d: document.getElementById('cd-days'),
+          h: document.getElementById('cd-hours'),
+          m: document.getElementById('cd-mins'),
+          s: document.getElementById('cd-secs')
+        };
+        function pad(n){ return n.toString().padStart(2,'0'); }
+        function tick(){
+          const now = new Date();
+          let diff = target - now;
+          if (diff <= 0) {
+            cdEls.d.textContent = '00';
+            cdEls.h.textContent = '00';
+            cdEls.m.textContent = '00';
+            cdEls.s.textContent = '00';
+            return;
+          }
+          const d = Math.floor(diff / (1000*60*60*24));
+          diff -= d*24*60*60*1000;
+          const h = Math.floor(diff / (1000*60*60));
+          diff -= h*60*60*1000;
+          const m = Math.floor(diff / (1000*60));
+          diff -= m*60*1000;
+          const s = Math.floor(diff / 1000);
+          cdEls.d.textContent = pad(d);
+          cdEls.h.textContent = pad(h);
+          cdEls.m.textContent = pad(m);
+          cdEls.s.textContent = pad(s);
+        }
+        tick();
+        setInterval(tick, 1000);
+      })();
+
+      (function initForm(){
+        const form = document.getElementById('notify-form');
+        const email = document.getElementById('email');
+        const msg = document.getElementById('form-message');
+        const year = document.getElementById('year');
+        year.textContent = new Date().getFullYear();
+
+        form.addEventListener('submit', function(e){
+          e.preventDefault();
+          const value = email.value.trim();
+          const ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+          if(!ok){
+            msg.className = "mt-4 rounded-lg border border-rose-500/30 bg-rose-500/10 px-4 py-3 text-rose-300 text-sm";
+            msg.textContent = "請輸入有效的電子郵件地址。";
+            return;
+          }
+          try { localStorage.setItem('notifyEmail', value); } catch(e){}
+          msg.className = "mt-4 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-emerald-300 text-sm";
+          msg.textContent = "已收到！上線時我們會第一時間通知你。";
+          email.value = "";
+        });
+      })();
+    </script></body>
+</html>
